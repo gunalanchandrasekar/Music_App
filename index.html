@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Blue Player</title>
+    <meta name="description" content="A modern, premium music player web application.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Using FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-compact-disc"></i>
+                <span>SwaSam</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-book-open"></i> Library</a>
+            </nav>
+            <div class="playlists">
+                <h3 class="section-title">PLAYLISTS</h3>
+                <a href="#" class="nav-item">Deep Focus</a>
+                <a href="#" class="nav-item">Chill Vibes</a>
+                <a href="#" class="nav-item">Top 50 - Global</a>
+            </div>
+        </aside>
+
+        <!-- Main View -->
+        <main class="main-view">
+            <header class="top-bar">
+                <div class="nav-arrows">
+                    <button class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="icon-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" class="search-input" placeholder="What do you want to listen to?">
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=0D1B2A&color=fff" alt="User" class="avatar">
+                </div>
+            </header>
+
+            <div class="content-area">
+                <h1 class="greeting">Good Evening</h1>
+                
+                <!-- Quick Picks Grid -->
+                <div class="quick-picks">
+                    <!-- Cards will be populated by JS -->
+                </div>
+
+                <h2 class="section-title mt-4">Made For You</h2>
+                <div class="album-grid" id="album-grid">
+                    <!-- Album cards will be populated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Player -->
+    <footer class="player">
+        <div class="player-left">
+            <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&q=80&w=100&h=100" alt="Cover" class="track-cover" id="current-cover">
+            <div class="track-info">
+                <h4 class="track-title" id="current-title">Select a song</h4>
+                <p class="track-artist" id="current-artist">-</p>
+            </div>
+            <button class="icon-btn heart-btn"><i class="fa-regular fa-heart"></i></button>
+        </div>
+
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="icon-btn"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="icon-btn" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-btn" id="play-btn"><i class="fa-solid fa-play"></i></button>
+                <button class="icon-btn" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="icon-btn"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="current-time">0:00</span>
+                <div class="progress-bar-bg" id="progress-container">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <span class="time" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <i class="fa-solid fa-volume-high icon-btn"></i>
+            <div class="volume-bar-bg" id="volume-container">
+                <div class="volume-bar-fill" id="volume-fill"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element -->
+    <audio id="audio-player"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
